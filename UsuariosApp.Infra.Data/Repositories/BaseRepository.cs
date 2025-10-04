@@ -1,0 +1,57 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UsuariosApp.Domain.Interfaces.Repositories;
+using UsuariosApp.Infra.Data.Contexts;
+
+namespace UsuariosApp.Infra.Data.Repositories
+{
+    public class BaseRepository<T> : IBaseRepository<T>
+       where T : class
+    {
+        public void Add(T entity)
+        {
+            using (var dataContext = new DataContext())
+            {
+                dataContext.Add(entity);
+                dataContext.SaveChanges();
+            }
+        }
+
+        public void Delete(T entity)
+        {
+            using (var dataContext = new DataContext())
+            {
+                dataContext.Remove(entity);
+                dataContext.SaveChanges();
+            }
+        }
+
+        public T? FindById(Guid id)
+        {
+            using (var dataContext = new DataContext())
+                {
+                return dataContext.Set<T>().Find(id);
+            }
+        }
+
+        public List<T> GetAll()
+        {
+            using (var dataContext = new DataContext())
+            {  
+                return dataContext.Set<T>().ToList();
+            }
+        }
+
+        public void Update(T entity)
+        {
+            using (var dataContext = new DataContext())
+            {
+                dataContext.Update(entity);
+                dataContext.SaveChanges();
+            }
+        }
+    }
+}
